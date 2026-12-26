@@ -14,13 +14,25 @@ dependencies:
   shared_preferences: ^2.5.6
   firebase_core: ^5.1.0
   firebase_auth: ^7.0.1
-  google_sign_in: ^7.2.0
-  sign_in_with_apple: ^6.1.1
+  google_sign_in: ^6.1.6
+  cloud_firestore: ^7.2.0
+  image_picker: ^1.2.4
+  file_picker: ^13.6.3
+  open_filex: ^5.0.0
+  path_provider: ^2.1.7
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.3
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/ht_logo.png"
+  adaptive_icon_background: "#0B2545"
+  adaptive_icon_foreground: "assets/ht_logo.png"
 
 flutter:
   uses-material-design: true
@@ -29,3 +41,4 @@ flutter:
     - assets/robot.png
     - assets/phone.png
     - assets/ready.png
+    - assets/ht_logo.png

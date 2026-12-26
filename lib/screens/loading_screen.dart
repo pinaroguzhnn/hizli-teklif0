@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
 import 'dart:async';
-import 'third_screen.dart'; // 1. Tanıtım (Hoş Geldiniz) ekranı
+import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'main_screen.dart';
+import 'home_screen.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
@@ -13,40 +15,41 @@ class _LoadingScreenState extends State<LoadingScreen> {
   @override
   void initState() {
     super.initState();
-    // 3 saniye sonra 1. Tanıtım ekranı olan ThirdScreen'e geçer
-    Timer(const Duration(seconds: 3), () {
+    Timer(const Duration(seconds: 2), () {
       if (!mounted) return;
+      final user = FirebaseAuth.instance.currentUser;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const ThirdScreen()),
+        MaterialPageRoute(
+          builder: (context) => user != null ? const HomeScreen() : const MainScreen(),
+        ),
       );
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    const Color darkBlue = Color(0xFF0B2545);
-
     return const Scaffold(
-      backgroundColor: darkBlue,
+      backgroundColor: Color(0xFF0B2545),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              width: 50,
-              height: 50,
+              width: 48,
+              height: 48,
               child: CircularProgressIndicator(
                 color: Colors.white,
-                strokeWidth: 3,
+                backgroundColor: Colors.white24,
+                strokeWidth: 4,
               ),
             ),
-            SizedBox(height: 24),
+            SizedBox(height: 20),
             Text(
-              "Yükleniyor...",
+              'Yükleniyor...',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 16,
+                fontSize: 15,
                 fontWeight: FontWeight.w500,
               ),
             ),

@@ -1,5 +1,6 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
-import 'login_screen.dart';
+import 'loading_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -12,108 +13,110 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // 3 saniye sonra senin tasarladığın lacivert ekrandan giriş ekranına geçiş yapar
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const LoginScreen()),
-        );
-      }
+    Timer(const Duration(milliseconds: 2500), () {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const LoadingScreen()),
+      );
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    const Color darkBlue = Color(0xFF0B2545);
-
     return Scaffold(
-      backgroundColor: darkBlue,
-      body: SafeArea(
-        child: Stack(
-          children: [
-            // Alt kısımdaki dalgalı çizgiler veya arka plan detayları için
-            Positioned.fill(
-              child: CustomPaint(
-                painter: WavePainter(),
-              ),
+      backgroundColor: const Color(0xFF0B2545),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: CustomPaint(
+              painter: WaveLinesPainter(),
             ),
-            Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // Logo Kutusu
-                  Container(
-                    width: 90,
-                    height: 90,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF4F6F4),
-                      borderRadius: BorderRadius.circular(22),
-                    ),
-                    child: const Center(
-                      child: Text(
-                        'ht',
-                        style: TextStyle(
-                          fontSize: 45,
-                          fontWeight: FontWeight.bold,
-                          fontStyle: FontStyle.italic,
-                          color: darkBlue,
-                        ),
+          ),
+          Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF4F6F3),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Center(
+                    child: Text(
+                      'ht',
+                      style: TextStyle(
+                        color: Color(0xFF0B2545),
+                        fontSize: 44,
+                        fontWeight: FontWeight.bold,
+                        fontStyle: FontStyle.italic,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  // HIZLI TEKLİF Başlığı
-                  const Text(
-                    "HIZLI TEKLİF",
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      letterSpacing: 1.2,
-                    ),
+                ),
+                const SizedBox(height: 28),
+                const Text(
+                  'HIZLI TEKLİF',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.5,
                   ),
-                  const SizedBox(height: 8),
-                  // Alt Açıklama Metni
-                  const Text(
-                    "Teklifini hızlı oluştur,\nfırsatları kaçırma!",
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.white70,
-                      height: 1.4,
-                    ),
+                ),
+                const SizedBox(height: 10),
+                const Text(
+                  'Teklifini hızlı oluştur,',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'fırsatları kaçırma!',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.6),
+                    fontSize: 14,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-// Görseldeki dalgalı çizgilerin estetiğini veren yardımcı çizici sınıf
-class WavePainter extends CustomPainter {
+class WaveLinesPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint paint = Paint()
+    final paint = Paint()
       ..color = Colors.white.withValues(alpha: 0.15)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
+      ..strokeWidth = 1.0;
 
-    final Path path = Path();
-    for (double i = 0; i < 6; i++) {
-      path.moveTo(0, size.height * 0.7 + (i * 15));
+    for (int i = 0; i < 18; i++) {
+      final path = Path();
+      double offset = i * 14.0;
+      path.moveTo(0, size.height * 0.65 + offset);
       path.quadraticBezierTo(
-        size.width * 0.4,
-        size.height * 0.6 + (i * 15),
-        size.width,
-        size.height * 0.8 + (i * 15),
+        size.width * 0.35,
+        size.height * 0.55 + offset,
+        size.width * 0.65,
+        size.height * 0.72 + offset,
       );
+      path.quadraticBezierTo(
+        size.width * 0.85,
+        size.height * 0.82 + offset,
+        size.width,
+        size.height * 0.60 + offset,
+      );
+      canvas.drawPath(path, paint);
     }
-    canvas.drawPath(path, paint);
   }
 
   @override

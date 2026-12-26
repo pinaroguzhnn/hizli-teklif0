@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'fourth_screen.dart';
-import 'sixth_screen.dart'; 
+import 'sixth_screen.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
@@ -52,9 +52,7 @@ class MainScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              
               const SizedBox(height: 40),
-
               const Text(
                 "Hızlı Teklif'e\nHoş Geldiniz.",
                 style: TextStyle(
@@ -73,19 +71,15 @@ class MainScreen extends StatelessWidget {
                   height: 1.5,
                 ),
               ),
-
-              const Spacer(), 
-
+              const Spacer(),
               Center(
                 child: Image.asset(
                   'assets/robot.png',
-                  height: 400, 
+                  height: 400,
                   fit: BoxFit.contain,
                 ),
               ),
-
-              const Spacer(), 
-
+              const Spacer(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -99,13 +93,12 @@ class MainScreen extends StatelessWidget {
                     child: const Text(
                       'Atla',
                       style: TextStyle(
-                        color: darkBlue, 
-                        fontSize: 19, 
-                        fontWeight: FontWeight.bold
+                        color: darkBlue,
+                        fontSize: 19,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
-                  
                   Row(
                     children: [
                       _buildDot(true, darkBlue),
@@ -115,7 +108,6 @@ class MainScreen extends StatelessWidget {
                       _buildDot(false, darkBlue),
                     ],
                   ),
-
                   ElevatedButton(
                     onPressed: () {
                       Navigator.push(
@@ -149,7 +141,7 @@ class MainScreen extends StatelessWidget {
 
   Widget _buildDot(bool isActive, Color color) {
     return Container(
-      width: isActive ? 24 : 8, 
+      width: isActive ? 24 : 8,
       height: 8,
       decoration: BoxDecoration(
         color: isActive ? color : color.withValues(alpha: 0.2),
